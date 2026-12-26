@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08100C">
+<meta name="description" content="شاركنا تقييمك وتجربتك في 1∞، نعتز برأيك دائمًا.">
+<title>1∞ | قيّم تجربتك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#08100C;--gold:#D4AF37;--gold-l:#F1DC93;--ivory:#F5F2EB;--muted:#A8B2AA;--line:rgba(212,175,55,.22)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;
+    padding:18px 16px calc(18px + env(safe-area-inset-bottom));
+    font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;color:var(--ivory);
+    background:radial-gradient(90% 55% at 50% 0,rgba(212,175,55,.17),transparent 70%),
+               radial-gradient(70% 50% at 90% 100%,rgba(30,92,62,.28),transparent 70%),var(--bg);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .wrap{width:100%;max-width:420px;flex:1;display:flex;flex-direction:column}
+  .top{display:flex;justify-content:flex-end}
+  .lang{background:none;border:1px solid var(--line);color:var(--gold-l);border-radius:99px;padding:7px 16px;font:700 12px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer}
+  main{margin:auto 0;padding:24px 0}
+  .card{
+    position:relative;border-radius:32px;padding:70px 22px 30px;text-align:center;margin-top:46px;
+    background:linear-gradient(170deg,rgba(24,40,31,.92),rgba(11,19,15,.96));
+    border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(241,220,147,.14);
+  }
+  .card::before{content:"";position:absolute;inset:7px;border:1px solid rgba(212,175,55,.09);border-radius:26px;pointer-events:none}
+  .seal{
+    position:absolute;top:-48px;left:50%;transform:translateX(-50%);width:96px;height:96px;border-radius:50%;
+    display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#1d3227,#0a130e 75%);
+    border:1px solid rgba(212,175,55,.55);box-shadow:0 0 0 7px rgba(212,175,55,.07),0 14px 34px rgba(0,0,0,.5);
+  }
+  .seal svg{width:68px;height:68px}
+  h1{font:700 40px/1 'Cormorant Garamond',serif;color:var(--gold-l);letter-spacing:2px}
+  .sub{margin-top:8px;font-size:13px;color:var(--muted)}
+  .divider{display:flex;align-items:center;gap:12px;margin:22px 0}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+  .divider i{width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+  h2{font-size:20px;line-height:1.6;font-weight:700}
+  .stars{display:flex;justify-content:center;gap:2px;margin:18px 0 8px;direction:ltr}
+  .star{background:none;border:0;cursor:pointer;padding:5px;flex:1;max-width:62px;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+  .star:active{transform:scale(.88)}
+  .star svg{width:100%;height:auto;display:block;fill:transparent;stroke:rgba(212,175,55,.6);stroke-width:1.4;transition:fill .2s,stroke .2s}
+  .star.on svg{fill:#E8C963;stroke:#F1DC93;filter:drop-shadow(0 0 9px rgba(232,201,99,.55))}
+  .caption{font-size:13px;color:var(--gold-l);min-height:22px}
+  .panel{margin-top:22px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08);animation:up .4s ease both}
+  @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .panel p{font-size:14px;line-height:1.8;margin-bottom:16px}
+  .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:14px}
+  .tag{font:500 13px 'IBM Plex Sans Arabic',sans-serif;padding:9px 15px;border-radius:99px;cursor:pointer;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14)}
+  .tag[aria-pressed="true"]{background:rgba(212,175,55,.18);border-color:var(--gold);color:var(--gold-l)}
+  .field{width:100%;margin-bottom:10px;padding:13px 16px;border-radius:16px;background:rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.14);color:var(--ivory);font:400 16px 'IBM Plex Sans Arabic',sans-serif;resize:none;text-align:start}
+  .field:focus{outline:none;border-color:var(--gold)}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px;border-radius:16px;border:1px solid transparent;font:700 15px 'IBM Plex Sans Arabic',sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}
+  .btn:active{transform:scale(.98)}
+  .btn-gold{background:linear-gradient(135deg,#F1DC93,#D4AF37 55%,#B08A24);color:#0B120E;box-shadow:0 12px 28px -8px rgba(212,175,55,.5)}
+  .btn-line{margin-top:10px;background:transparent;border-color:rgba(212,175,55,.5);color:var(--gold-l)}
+  .link{margin-top:16px;background:none;border:0;color:var(--muted);font:500 13px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+  .check{width:56px;height:56px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold-l);font-size:26px}
+  h2,h3{font-family:'El Messiri','IBM Plex Sans Arabic',sans-serif}
+  h3{font-size:18px;margin-bottom:6px}
+  footer{text-align:center;font-size:11px;color:var(--muted);opacity:.6}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;background:#15231B;border:1px solid var(--gold);border-radius:99px;padding:10px 20px;font-size:13px;z-index:10}
+  :focus-visible{outline:2px solid var(--gold-l);outline-offset:3px}
+  [hidden]{display:none!important}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><button type="button" class="lang" id="langBtn">EN</button></div>
+
+  <main>
+    <div class="card">
+      <div class="seal">
+        <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <defs><linearGradient id="g" x1="8" y1="8" x2="72" y2="72" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#F6E299"/><stop offset=".48" stop-color="#D4AF37"/><stop offset="1" stop-color="#9A761F"/>
+          </linearGradient></defs>
+          <g stroke="url(#g)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 26l7-5v35M17 56h12"/>
+            <path d="M49.5 40C47 35.5 43.2 33 39.5 33c-4.3 0-7 3.100-7 7s2.700 7 7 7c3.700 0 7.500-2.500 10-7zm0 0c2.500 4.500 6.300 7 10 7 4.300 0 7-3.100 7-7s-2.700-7-7-7c-3.700 0-7.500 2.500-10 7z"/>
+          </g>
+        </svg>
+      </div>
+
+      <h1 dir="ltr">1∞</h1>
+      <div class="sub" data-t="subtitle"></div>
+      <div class="divider"><i></i></div>
+
+      <section>
+        <h2 data-t="prompt"></h2>
+        <div class="stars" id="stars" role="group" aria-label="Rating"></div>
+        <div class="caption" id="caption" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" id="low" hidden>
+        <p data-t="lowPrompt"></p>
+        <div class="tags" id="tags"></div>
+        <textarea class="field" id="notes" rows="3" data-p="notes"></textarea>
+        <input class="field" id="contact" type="tel" data-p="phone">
+        <button type="button" class="btn btn-gold" id="sendBtn" data-t="send"></button>
+        <a class="btn btn-line google" target="_blank" rel="noopener noreferrer" data-t="google"></a>
+      </section>
+
+      <section class="panel" id="confirm" hidden>
+        <div class="check">✓</div>
+        <h3 data-t="confirmTitle"></h3>
+        <p data-t="confirmSub"></p>
+        <a class="btn btn-gold" id="waBtn" target="_blank" rel="noopener noreferrer" data-t="openWa"></a>
+        <a class="btn btn-line google" target="_blank" rel="noopener noreferrer" data-t="google"></a>
+        <button type="button" class="link reset" data-t="edit"></button>
+      </section>
+
+      <section class="panel" id="high" hidden>
+        <p data-t="highPrompt"></p>
+        <a class="btn btn-gold google" target="_blank" rel="noopener noreferrer" data-t="google"></a>
+        <button type="button" class="link reset" data-t="edit"></button>
+      </section>
+    </div>
+  </main>
+
+  <footer dir="ltr">1∞ © 2026</footer>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(() => {
+  // بيانات المحل: تتغير من هنا فقط
+  const GOOGLE_URL = 'https://search.google.com/local/writereview?placeid=ChIJjw6uG08dLz4R_szHxqXfOfI';
+  const WHATSAPP = '966566183836';
+  const NAME = '\u20661∞\u2069';
+
+  const T = {
+    ar: {
+      subtitle:'الرياض • المملكة العربية السعودية', prompt:'كيف كانت تجربتك في \u20661∞\u2069 اليوم؟',
+      captions:['اضغط على النجوم للتقييم','سيئة جدًا، نعتذر بشدة','دون المستوى، نرغب بتحسينها','جيدة، لكن يمكن أن تكون أفضل','تجربة رائعة جدًا','ممتازة! شكرًا لثقتك'],
+      lowPrompt:'نعتذر إن لم تكن تجربتك كما تتمنى. أخبرنا كيف نصلحها:',
+      tags:['جودة الخدمة','سرعة التنفيذ','النظافة والترتيب','الأسعار','التعامل'],
+      notes:'اكتب ملاحظاتك هنا...', phone:'رقم جوالك (اختياري)', send:'إرسال خاص للمدير عبر واتساب',
+      google:'قيّمنا على خرائط قوقل', confirmTitle:'شكرًا لصراحتك',
+      confirmSub:'رسالتك جاهزة. اضغط إرسال داخل واتساب لتصل للمدير.', openWa:'فتح واتساب',
+      highPrompt:'سعدنا بزيارتك! تقييمك على خرائط قوقل يدعمنا كثيرًا.', edit:'تعديل التقييم',
+      need:'اختر سببًا أو اكتب ملاحظة قصيرة', title:'قيّم تجربتك',
+      msg:['ملاحظة خاصة لإدارة','التقييم','نقاط التحسين','الملاحظة','للتواصل'], star:'نجوم'
+    },
+    en: {
+      subtitle:'Riyadh • Saudi Arabia', prompt:'How was your experience at 1∞ today?',
+      captions:['Tap a star to rate','Very poor, we sincerely apologize','Below expectations','Good, but could be better','Great experience!','Outstanding! Thank you'],
+      lowPrompt:'Sorry it wasn’t what you hoped for. Tell us how to fix it:',
+      tags:['Service quality','Speed','Cleanliness','Pricing','Staff'],
+      notes:'Write your feedback here...', phone:'Your phone number (optional)', send:'Send privately on WhatsApp',
+      google:'Review us on Google Maps', confirmTitle:'Thank you for your honesty',
+      confirmSub:'Your message is ready. Press send in WhatsApp to deliver it.', openWa:'Open WhatsApp',
+      highPrompt:'We’re glad you visited! A Google review helps us a lot.', edit:'Change rating',
+      need:'Pick a reason or write a short note', title:'Rate your visit',
+      msg:['Private feedback for','Rating','Areas','Notes','Contact'], star:'stars'
+    }
+  };
+
+  const $ = id => document.getElementById(id);
+  let lang = 'ar', rating = 0, timer;
+  const picked = new Set();   // tag indexes, so choices survive a language switch
+
+  const starPath = 'M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z';
+  for (let n = 1; n <= 5; n++) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'star';
+    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-linejoin="round" d="${starPath}"/></svg>`;
+    b.onclick = () => { rating = n; paint(); show(n >= 4 ? 'high' : 'low'); };
+    $('stars').appendChild(b);
+  }
+
+  function show(id) { ['low','confirm','high'].forEach(p => $(p).hidden = p !== id); }
+
+  function paint() {
+    [...$('stars').children].forEach((b, i) => {
+      b.classList.toggle('on', i < rating);
+      b.setAttribute('aria-pressed', i + 1 === rating);
+      b.setAttribute('aria-label', `${i + 1} ${T[lang].star}`);
+    });
+    $('caption').textContent = T[lang].captions[rating];
+  }
+
+  function renderTags() {
+    $('tags').replaceChildren(...T[lang].tags.map((label, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'tag'; b.textContent = label;
+      b.setAttribute('aria-pressed', picked.has(i));
+      b.onclick = () => { picked.has(i) ? picked.delete(i) : picked.add(i); b.setAttribute('aria-pressed', picked.has(i)); };
+      return b;
+    }));
+  }
+
+  function apply() {
+    const t = T[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = `${NAME} | ${t.title}`;
+    $('langBtn').textContent = lang === 'ar' ? 'EN' : 'عربي';
+    document.querySelectorAll('[data-t]').forEach(el => el.textContent = t[el.dataset.t]);
+    document.querySelectorAll('[data-p]').forEach(el => { el.placeholder = t[el.dataset.p]; el.setAttribute('aria-label', t[el.dataset.p]); });
+    renderTags(); paint();
+  }
+
+  $('langBtn').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; apply(); };
+
+  $('sendBtn').onclick = () => {
+    const t = T[lang], notes = $('notes').value.trim(), contact = $('contact').value.trim();
+    if (!picked.size && !notes) {
+      $('toast').textContent = t.need; $('toast').hidden = false;
+      clearTimeout(timer); timer = setTimeout(() => $('toast').hidden = true, 2600);
+      return;
+    }
+    const m = t.msg;
+    const lines = [`${m[0]} ${NAME}`, `${m[1]}: ${rating}/5`];
+    if (picked.size) lines.push(`${m[2]}: ${[...picked].map(i => t.tags[i]).join(' • ')}`);
+    if (notes) lines.push(`${m[3]}: ${notes}`);
+    if (contact) lines.push(`${m[4]}: ${contact}`);
+    const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`;
+    $('waBtn').href = url;
+    show('confirm');
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
+  document.querySelectorAll('.google').forEach(a => a.href = GOOGLE_URL);
+  document.querySelectorAll('.reset').forEach(b => b.onclick = () => {
+    rating = 0; picked.clear(); $('notes').value = ''; $('contact').value = '';
+    show(null); renderTags(); paint();
+  });
+
+  apply();
+})();
+</script>
+</body>
+</html>
